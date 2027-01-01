@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-botanical: #1A3124;
+  --color-botanical-soft: #264533;
+  --color-botanical-muted: #3D5B49;
+  --color-clay: #A8583B;
+  --color-clay-dark: #8C462D;
+  --color-clay-tint: #F1E3DC;
+  --color-cream: #F7F3EB;
+  --color-cream-deep: #EFE9DC;
+  --color-cream-card: #FAF8F3;
+  --color-linen-border: #DAD3C5;
+  --color-ink: #222D26;
+  --color-ink-muted: #566159;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle arch shape for greenhouse gallery framing */
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

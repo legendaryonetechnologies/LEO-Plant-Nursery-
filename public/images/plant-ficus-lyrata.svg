@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="Fiddle Leaf Fig botanical illustration">
+  <defs>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+  <feOffset dx="0" dy="14" result="offsetblur"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+    <filter id="grain">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
+</filter>
+    <linearGradient id="specBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F1E7"/>
+      <stop offset="100%" stop-color="#EAE2D2"/>
+    </linearGradient>
+    <linearGradient id="specClay" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C57756"/>
+      <stop offset="50%" stop-color="#A8583B"/>
+      <stop offset="100%" stop-color="#7D3B24"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#specBg)"/>
+  <!-- Subtle architectural plinth -->
+  <rect x="0" y="625" width="640" height="175" fill="#DFD5C3"/>
+  <circle cx="320" cy="300" r="190" fill="#E3ECE2" opacity="0.45"/>
+  <!-- Plant illustration -->
+  
+  <line x1="320" y1="505" x2="320" y2="170" stroke="#5A4638" stroke-width="11" stroke-linecap="round"/>
+  <g>
+    <path d="M320 420 C240 430 165 375 188 325 C215 270 295 330 320 420 Z" fill="#1C3A29"/>
+    <path d="M320 400 C400 410 475 355 452 305 C425 250 345 310 320 400 Z" fill="#2A533C"/>
+    <path d="M320 310 C225 305 162 245 190 198 C220 148 295 220 320 310 Z" fill="#2F5D42"/>
+    <path d="M320 290 C415 285 478 225 450 178 C420 128 345 200 320 290 Z" fill="#1F422E"/>
+    <path d="M320 215 C265 145 285 72 325 75 C365 78 380 145 320 215 Z" fill="#3C6C4F"/>
+  </g>
+
+  <!-- Planter -->
+  <g transform="translate(320, 625)" filter="url(#softShadow)">
+        <path d="M-92 -125 H92 L74 20 Q0 34 -74 20 Z" fill="#F2ECE0" stroke="#D1C7B4" stroke-width="2.5"/>
+        <g stroke="#D8CEBC" stroke-width="2.5">
+          <line x1="-58" y1="-118" x2="-46" y2="16"/>
+          <line x1="-29" y1="-118" x2="-22" y2="20"/>
+          <line x1="0" y1="-118" x2="0" y2="22"/>
+          <line x1="29" y1="-118" x2="22" y2="20"/>
+          <line x1="58" y1="-118" x2="46" y2="16"/>
+        </g>
+        <rect x="-98" y="-140" width="196" height="18" rx="6" fill="#E6DEC9"/>
+      </g>
+  <rect width="640" height="800" filter="url(#grain)" pointer-events="none"/>
+</svg>
